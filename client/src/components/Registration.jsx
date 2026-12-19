@@ -16,6 +16,7 @@ const Registration=()=>{
 
     const handleRegister=async(values,{resetForm})=>{
         dispatch(resetStatus());
+        
         const result=await dispatch(register(values));
         if(register.fulfilled.match(result)){
             resetForm();
