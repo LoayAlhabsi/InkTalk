@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {Alert, Button, FormGroup, Label} from 'reactstrap';
+import {Alert, Button, FormGroup, Label, Spinner} from 'reactstrap';
 import {Formik,Form,Field,ErrorMessage} from 'formik';
 import {Link, useNavigate} from 'react-router-dom';
 import {useDispatch, useSelector} from 'react-redux';
@@ -11,7 +11,7 @@ import AuthLayout from './AuthLayout';
 const ForgotPassword=()=>{
     const navigate=useNavigate();
     const dispatch=useDispatch();
-    const {isError,message}=useSelector((state)=>state.user);
+    const {isLoading,isError,message}=useSelector((state)=>state.user);
     const [showPassword,setShowPassword]=useState(false);
     const [showConfirm,setShowConfirm]=useState(false);
     const [success,setSuccess]=useState(false);
@@ -19,8 +19,7 @@ const ForgotPassword=()=>{
     const handleReset=async(values,{resetForm})=>{
         dispatch(resetStatus());
         const result=await dispatch(resetPassword({
-            username:values.username,
-            email:values.email,
+            email:values.email.trim(),
             password:values.password
         }));
         if(resetPassword.fulfilled.match(result)){
@@ -39,11 +38,10 @@ const ForgotPassword=()=>{
             }
             eyebrow="Reset your password"
             title="Forgot password?"
-            subtitle="Enter your username and email, then choose a new password."
+            subtitle="Enter your email, then create a new password."
         >
             <Formik
                 initialValues={{
-                    username:'',
                     email:'',
                     password:'',
                     cpassword:''
@@ -58,14 +56,8 @@ const ForgotPassword=()=>{
                     {isError&&(<Alert color="danger">{message}</Alert>)}
 
                     <FormGroup>
-                        <Label for="username">Username</Label>
-                        <Field name="username" type="text" placeholder="Enter username" className="form-control"/>
-                        <ErrorMessage name="username" component="p" className="field-error"/>
-                    </FormGroup>
-
-                    <FormGroup>
                         <Label for="email">Email</Label>
-                        <Field name="email" type="email" placeholder="Enter email" className="form-control"/>
+                        <Field id="email" name="email" type="email" placeholder="Enter email" className="form-control"/>
                         <ErrorMessage name="email" component="p" className="field-error"/>
                     </FormGroup>
 
@@ -73,6 +65,7 @@ const ForgotPassword=()=>{
                         <Label for="password">New password</Label>
                         <div className="password-field">
                             <Field
+                                id="password"
                                 name="password"
                                 type={showPassword?"text":"password"}
                                 placeholder="Enter a password"
@@ -95,6 +88,7 @@ const ForgotPassword=()=>{
                         <Label for="cpassword">Confirm new password</Label>
                         <div className="password-field">
                             <Field
+                                id="cpassword"
                                 name="cpassword"
                                 type={showConfirm?"text":"password"}
                                 placeholder="Confirm password"
@@ -112,8 +106,12 @@ const ForgotPassword=()=>{
                         <ErrorMessage name="cpassword" component="p" className="field-error"/>
                     </FormGroup>
 
-                    <Button color="dark" type="submit" className="w-100 auth-btn mt-2">
-                        Reset password
+                    <Button color="dark" type="submit" className="w-100 auth-btn mt-2" disabled={isLoading||success}>
+                        {isLoading?(
+                            <>
+                                <Spinner size="sm" className="me-2"/>Updating...
+                            </>
+                        ):("Reset password")}
                     </Button>
                 </Form>
             </Formik>

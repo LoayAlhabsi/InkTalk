@@ -1,10 +1,6 @@
 import * as yup from 'yup';
 
 export const ForgotPasswordValidation = yup.object().shape({
-  username: yup
-    .string()
-    .required('Username is required..')
-    .min(3, 'Username must be at least 3 chars'),
   email: yup
     .string()
     .required('Email is required..')

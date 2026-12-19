@@ -31,5 +31,6 @@ export const BookFormValidation = yup.object().shape({
     .url('Enter a valid cover URL')
     .notRequired(),
   shopName: yup.string(),
-  shopAddress: yup.string(),
+  lat: yup.string().required('Latitude is required.'),
+  lng: yup.string().required('Longitude is required.'),
 });

@@ -24,7 +24,8 @@ const emptyBook = {
   language: 'English',
   cover: '',
   shopName: '',
-  shopAddress: '',
+  lat: '',
+  lng: '',
 };
 
 const formatUpdated = (value) => {
@@ -96,7 +97,8 @@ const AdminBookForm = ({ mode = 'add' }) => {
           language: existing.language || 'English',
           cover: existing.cover || '',
           shopName: existing.shopName || '',
-          shopAddress: existing.shopAddress || '',
+          lat: existing.lat ?? '',
+          lng: existing.lng ?? '',
         }
       : emptyBook;
 
@@ -108,6 +110,8 @@ const AdminBookForm = ({ mode = 'add' }) => {
       cover: values.cover || '',
       isbn: values.isbn || '',
       synopsis: values.synopsis || values.description,
+      lat: values.lat === '' || values.lat == null ? null : Number(values.lat),
+      lng: values.lng === '' || values.lng == null ? null : Number(values.lng),
     };
     if (mode === 'edit') {
       dispatch(updateBook({ id, ...payload }));
@@ -301,20 +305,40 @@ const AdminBookForm = ({ mode = 'add' }) => {
                   <section className="admin-form-card">
                     <h2>Bookshop location</h2>
                     <p className="admin-card-note">
-                      Illustrative map location—not live geolocation or verified stock.
+                      Save latitude and longitude for the map location.
                     </p>
+                    <div className="admin-field">
+                      <label htmlFor="shopName">Bookshop name</label>
+                      <Field id="shopName" name="shopName" className="form-control" />
+                    </div>
                     <div className="admin-field-grid two">
                       <div className="admin-field">
-                        <label htmlFor="shopName">Bookshop name</label>
-                        <Field id="shopName" name="shopName" className="form-control" />
+                        <label htmlFor="lat">
+                          Latitude <span className="req">*</span>
+                        </label>
+                        <Field
+                          id="lat"
+                          name="lat"
+                          type="number"
+                          step="any"
+                          className="form-control"
+                          placeholder="e.g. 23.5880"
+                        />
+                        <ErrorMessage name="lat" component="p" className="field-error" />
                       </div>
                       <div className="admin-field">
-                        <label htmlFor="shopAddress">Address</label>
+                        <label htmlFor="lng">
+                          Longitude <span className="req">*</span>
+                        </label>
                         <Field
-                          id="shopAddress"
-                          name="shopAddress"
+                          id="lng"
+                          name="lng"
+                          type="number"
+                          step="any"
                           className="form-control"
+                          placeholder="e.g. 58.3829"
                         />
+                        <ErrorMessage name="lng" component="p" className="field-error" />
                       </div>
                     </div>
                   </section>

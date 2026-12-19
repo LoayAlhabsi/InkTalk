@@ -96,7 +96,10 @@ export const setUserStatus=createAsyncThunk("user/setUserStatus",async({id,statu
 export const resetPassword=createAsyncThunk("user/resetPassword",async(udata,{rejectWithValue})=>{
     try{
         const response=await axios.post(`${API}/reset-password`,udata);
-        return response.data.message;
+        if(response.data.message==="Password updated")
+            return response.data.message;
+        else
+            return rejectWithValue(response?.data?.message||"Reset failed");
     }
     catch(error){
         return rejectWithValue(error.response?.data?.message||"Reset failed");
@@ -201,10 +204,23 @@ export const UserSlice=createSlice({
                 state.user={};
             }
         })
+        .addCase(resetPassword.pending,(state)=>{
+            state.isLoading=true;
+            state.isError=false;
+            state.isSuccess=false;
+            state.message="";
+        })
         .addCase(resetPassword.fulfilled,(state,action)=>{
+            state.isLoading=false;
             state.isSuccess=true;
             state.isError=false;
             state.message=action.payload||"Password updated";
+        })
+        .addCase(resetPassword.rejected,(state,action)=>{
+            state.isLoading=false;
+            state.isError=true;
+            state.isSuccess=false;
+            state.message=action.payload;
         });
     }
 });

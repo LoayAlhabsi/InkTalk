@@ -315,7 +315,12 @@ const BookDetails=()=>{
                             </div>
                             <div className="shop-block">
                                 <strong>{book.shopName||'The Chapter House'}</strong>
-                                <p>{book.shopAddress||'18 Chapter Street'} · Sample bookshop</p>
+                                <p>
+                                    {book.lat!=null&&book.lng!=null
+                                        ?`${book.lat}, ${book.lng}`
+                                        :'Location not set'}
+                                    {' · Sample bookshop'}
+                                </p>
                                 <p className="shop-hours">Open today · 10:00–20:00</p>
                             </div>
                         </section>

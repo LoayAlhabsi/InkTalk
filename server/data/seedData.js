@@ -103,7 +103,8 @@ export const seedBooks = [
       'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1654371463i/18144590.jpg',
     status: 'Published',
     shopName: 'City Bookshop',
-    shopAddress: '12 Main Street',
+    lat: 23.5880,
+    lng: 58.3829,
     updatedAt: '2026-08-12',
   },
   {
@@ -123,7 +124,8 @@ export const seedBooks = [
       'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1595674533i/23692271.jpg',
     status: 'Published',
     shopName: '',
-    shopAddress: '',
+    lat: null,
+    lng: null,
     updatedAt: '2026-07-03',
   },
   {
@@ -143,7 +145,8 @@ export const seedBooks = [
       'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1506026635i/35133922.jpg',
     status: 'Published',
     shopName: '',
-    shopAddress: '',
+    lat: null,
+    lng: null,
     updatedAt: '2026-06-18',
   },
   {
@@ -163,7 +166,8 @@ export const seedBooks = [
       'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1320604446i/6288.jpg',
     status: 'Published',
     shopName: '',
-    shopAddress: '',
+    lat: null,
+    lng: null,
     updatedAt: '2026-05-22',
   },
   {
@@ -183,7 +187,8 @@ export const seedBooks = [
       'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1655988385i/40121378.jpg',
     status: 'Published',
     shopName: 'The Chapter House',
-    shopAddress: '18 Chapter Street (illustrative)',
+    lat: 23.6100,
+    lng: 58.5400,
     updatedAt: '2026-09-30',
   },
   {
@@ -203,7 +208,8 @@ export const seedBooks = [
       'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1602190253i/52578297.jpg',
     status: 'Published',
     shopName: '',
-    shopAddress: '',
+    lat: null,
+    lng: null,
     updatedAt: '2026-09-01',
   },
 ];

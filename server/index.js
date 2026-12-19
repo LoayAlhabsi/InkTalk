@@ -206,16 +206,22 @@ app.delete('/users/:id', async (req, res) => {
   }
 });
 
+const findUserByEmail = async (email) => {
+  const key = (email || '').trim();
+  if (!key) return null;
+  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return User.findOne({ email: new RegExp(`^${escaped}$`, 'i') });
+};
+
 app.post('/reset-password', async (req, res) => {
   try {
-    const { username, email, password } = req.body;
-    const user = await User.findOne({
-      username: (username || '').trim(),
-      email: (email || '').trim().toLowerCase(),
-    });
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.send({ message: 'Email and password are required' });
+    }
+    const user = await findUserByEmail(email);
     if (!user) {
-      // Keep client flow working even if not found (previous mock behavior)
-      return res.send({ message: 'Password updated' });
+      return res.send({ message: 'Account not found. Please register first.' });
     }
     user.password = password;
     await user.save();
@@ -235,6 +241,12 @@ app.get('/books', async (req, res) => {
   }
 });
 
+const toCoord = (value) => {
+  if (value === '' || value == null) return null;
+  const num = Number(value);
+  return Number.isFinite(num) ? num : null;
+};
+
 app.post('/books', async (req, res) => {
   try {
     const book = new Book({
@@ -244,10 +256,13 @@ app.post('/books', async (req, res) => {
       isbn: '',
       synopsis: '',
       shopName: '',
-      shopAddress: '',
+      lat: null,
+      lng: null,
       updatedAt: new Date().toISOString().slice(0, 10),
       ...req.body,
       synopsis: req.body.synopsis || req.body.description || '',
+      lat: toCoord(req.body.lat),
+      lng: toCoord(req.body.lng),
     });
     await book.save();
     res.send({ book: cleanDoc(book), message: 'Book added' });
@@ -258,9 +273,15 @@ app.post('/books', async (req, res) => {
 
 app.put('/books/:id', async (req, res) => {
   try {
+    const patch = {
+      ...req.body,
+      updatedAt: new Date().toISOString().slice(0, 10),
+    };
+    if ('lat' in req.body) patch.lat = toCoord(req.body.lat);
+    if ('lng' in req.body) patch.lng = toCoord(req.body.lng);
     const book = await Book.findOneAndUpdate(
       { id: req.params.id },
-      { ...req.body, updatedAt: new Date().toISOString().slice(0, 10) },
+      patch,
       { new: true }
     );
     if (!book) return res.status(404).send({ message: 'Book not found' });
