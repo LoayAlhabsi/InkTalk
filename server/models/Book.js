@@ -14,7 +14,8 @@ const BookSchema = new mongoose.Schema({
   cover: { type: String, default: '' },
   status: { type: String, default: 'Published' },
   shopName: { type: String, default: '' },
-  shopAddress: { type: String, default: '' },
+  lat:{type:Number,default:null},
+  lng:{type:Number,default:null},
   updatedAt: { type: String, default: () => new Date().toISOString().slice(0, 10) },
 });
 
