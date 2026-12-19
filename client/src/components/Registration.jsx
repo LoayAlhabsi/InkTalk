@@ -91,7 +91,7 @@ const Registration=()=>{
                     <FormGroup className="mt-3 mb-4">
                         <Label className="d-block mb-2">Type of User</Label>
                         <div className="user-type-row" role="group" aria-label="Type of User">
-                            {['Reader','Writer','Both'].map((type)=>(
+                            {['Reader','Writer'].map((type)=>(
                                 <label key={type} className="user-type-option">
                                     <Field type="radio" name="userType" value={type}/>
                                     <span>{type}</span>
