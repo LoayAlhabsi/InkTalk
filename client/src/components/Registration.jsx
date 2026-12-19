@@ -55,14 +55,14 @@ const Registration=()=>{
 
                     <FormGroup>
                         <Label for="username">Username</Label>
-                        <Field name="username" type="text" placeholder="Enter username" className="form-control"/>
+                        <Field id="username" name="username" type="text" placeholder="Enter username" className="form-control"/>
                         <p className="field-hint">Choose a name other readers will see.</p>
                         <ErrorMessage name="username" component="p" className="field-error"/>
                     </FormGroup>
 
                     <FormGroup>
                         <Label for="email">Email</Label>
-                        <Field name="email" type="email" placeholder="Enter email" className="form-control"/>
+                        <Field id="email" name="email" type="email" placeholder="Enter email" className="form-control"/>
                         <ErrorMessage name="email" component="p" className="field-error"/>
                     </FormGroup>
 
@@ -70,6 +70,7 @@ const Registration=()=>{
                         <Label for="password">Password</Label>
                         <div className="password-field">
                             <Field
+                                id="password"
                                 name="password"
                                 type={showPassword?"text":"password"}
                                 placeholder="Enter a password"
