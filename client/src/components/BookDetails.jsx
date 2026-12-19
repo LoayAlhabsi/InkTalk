@@ -302,25 +302,19 @@ const BookDetails=()=>{
 
                         <section className="detail-card">
                             <h2>Find the book nearby</h2>
-                            <div className="map-panel">
-                                <div className="map-roads">
-                                    <span className="map-label map-street">Chapter Street</span>
-                                    <span className="map-label map-park">Reading park</span>
-                                    <span className="map-pin"/>
+                            {
+                                book.lat!=null&&book.lng!=null
+                                ?
+                                <div className='map-google'>
+                                    <iframe src={`https://maps.google.com/maps?q=${book.lat},${book.lng}&h1=es;&output=embed`} width="auto" height="auto"  />
                                 </div>
-                                <div className="map-zoom">
-                                    <button type="button">+</button>
-                                    <button type="button">−</button>
+                                :
+                                <div className='map-panel map-notfound'>
+                                    <p>Location not found</p>
                                 </div>
-                            </div>
+                            }
                             <div className="shop-block">
                                 <strong>{book.shopName||'The Chapter House'}</strong>
-                                <p>
-                                    {book.lat!=null&&book.lng!=null
-                                        ?`${book.lat}, ${book.lng}`
-                                        :'Location not set'}
-                                    {' · Sample bookshop'}
-                                </p>
                                 <p className="shop-hours">Open today · 10:00–20:00</p>
                             </div>
                         </section>

@@ -1236,6 +1236,19 @@
   font-weight: 700;
 }
 
+.map-notfound{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.map-google{
+  border-radius: 16px;
+  overflow: hidden;
+  display: inline-block;
+  position: relative;
+}
+
 .shop-block strong {
   display: block;
   margin-bottom: 4px;
