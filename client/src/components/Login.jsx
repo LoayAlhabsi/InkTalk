@@ -53,13 +53,14 @@ const Login=()=>{
                     {isError&&(<Alert color="danger">{message}</Alert>)}
                     <FormGroup>
                         <Label for="email">Email</Label>
-                        <Field name="email" type="email" placeholder="Enter email" className="form-control"/>
+                        <Field id="email" name="email" type="email" placeholder="Enter email" className="form-control"/>
                         <ErrorMessage name="email" component="p" className="field-error"/>
                     </FormGroup>
                     <FormGroup>
                         <Label for="password">Password</Label>
                         <div className="password-field">
                             <Field
+                                id="password"
                                 name="password"
                                 type={showPassword?"text":"password"}
                                 placeholder="Enter a password"
