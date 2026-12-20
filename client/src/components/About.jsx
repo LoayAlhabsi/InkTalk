@@ -52,6 +52,11 @@ const MODULES = [
     owner: 'Muayad (16S21164)',
     built: 'Reader/Writer radio buttons; App.jsx routes',
   },
+  {
+    module: 'Setting up docker files',
+    owner: 'Muayad (16S21164)',
+    built: 'Docker setup',
+  },
 ];
 
 const About = () => {
@@ -80,7 +85,7 @@ const About = () => {
               <p className="about-dev-id">16s2044</p>
               <p className="about-dev-role">Role: Admin interaction</p>
               <p>
-                Login, registration, Discover home, admin books, Express API,
+                Login, registration, Discover home, admin books,
                 forgot password, profile editing, and registration tests.
               </p>
             </article>
@@ -89,8 +94,8 @@ const About = () => {
               <p className="about-dev-id">16S21164</p>
               <p className="about-dev-role">Role: Users interactions</p>
               <p>
-                Book model, Google Map on book details, login tests, test
-                setup, registration role options, and routing.
+                Login, registration, forgot password, homepage, Google Map, 
+                login tests, auto test setup, docker setup.
               </p>
             </article>
           </div>
