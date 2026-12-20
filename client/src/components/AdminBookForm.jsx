@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { FaTimes } from 'react-icons/fa';
 import Header from './Header';
-import { BookFormValidation } from '../validations/BookFormValidation';
+import { AddBookValidation, BookFormValidation } from '../validations/BookFormValidation';
 import { addBook, updateBook, deleteBook } from '../features/BooksSlice';
 import { deleteReviewsByBook } from '../features/ReviewsSlice';
 
@@ -26,6 +26,26 @@ const emptyBook = {
   shopName: '',
   lat: '',
   lng: '',
+  confirmReal: false,
+};
+
+const toDateInputValue = (value) => {
+  if (value == null || value === '') return '';
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    const y = value.getFullYear();
+    const m = String(value.getMonth() + 1).padStart(2, '0');
+    const d = String(value.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  const str = String(value).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+  if (/^\d{4}$/.test(str)) return `${str}-01-01`;
+  const parsed = new Date(str);
+  if (Number.isNaN(parsed.getTime())) return '';
+  const y = parsed.getFullYear();
+  const m = String(parsed.getMonth() + 1).padStart(2, '0');
+  const d = String(parsed.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 };
 
 const formatUpdated = (value) => {
@@ -92,7 +112,7 @@ const AdminBookForm = ({ mode = 'add' }) => {
           isbn: existing.isbn || '',
           description: existing.description || '',
           synopsis: existing.synopsis || existing.description || '',
-          year: existing.year,
+          year: toDateInputValue(existing.year),
           pages: existing.pages,
           language: existing.language || 'English',
           cover: existing.cover || '',
@@ -103,9 +123,10 @@ const AdminBookForm = ({ mode = 'add' }) => {
       : emptyBook;
 
   const handleSubmit = (values) => {
+    const { confirmReal, ...bookValues } = values;
     const payload = {
-      ...values,
-      year: String(values.year),
+      ...bookValues,
+      year: toDateInputValue(values.year),
       pages: Number(values.pages),
       cover: values.cover || '',
       isbn: values.isbn || '',
@@ -161,7 +182,7 @@ const AdminBookForm = ({ mode = 'add' }) => {
         <Formik
           enableReinitialize
           initialValues={initialValues}
-          validationSchema={BookFormValidation}
+          validationSchema={mode === 'add' ? AddBookValidation : BookFormValidation}
           onSubmit={handleSubmit}
         >
           {({ values, dirty, isSubmitting }) => (
@@ -342,6 +363,20 @@ const AdminBookForm = ({ mode = 'add' }) => {
                       </div>
                     </div>
                   </section>
+
+                  {!isEdit && (
+                    <section className="admin-form-card">
+                      <label className="admin-confirm-real" htmlFor="confirmReal">
+                        <Field id="confirmReal" name="confirmReal" type="checkbox" />
+                        <span>Are you sure this book is real?</span>
+                      </label>
+                      <ErrorMessage
+                        name="confirmReal"
+                        component="p"
+                        className="field-error"
+                      />
+                    </section>
+                  )}
 
                   <div className="admin-form-actions">
                     <p className="admin-updated">

@@ -8,7 +8,7 @@ const BookSchema = new mongoose.Schema({
   isbn: { type: String, default: '' },
   description: { type: String, default: '' },
   synopsis: { type: String, default: '' },
-  year: { type: Number },
+  year: { type: String, default: '' },
   pages: { type: Number },
   language: { type: String, default: 'English' },
   cover: { type: String, default: '' },

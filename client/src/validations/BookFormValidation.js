@@ -31,3 +31,9 @@ export const BookFormValidation = yup.object().shape({
   lat: yup.string().required('Latitude is required.'),
   lng: yup.string().required('Longitude is required.'),
 });
+
+export const AddBookValidation = BookFormValidation.shape({
+  confirmReal: yup
+    .boolean()
+    .oneOf([true], 'Please confirm this book is real.'),
+});

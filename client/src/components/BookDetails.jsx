@@ -15,6 +15,18 @@ const formatVerdictCopy=(count)=>{
     return `Based on ${count} ${count===1?'review':'reviews'}.`;
 };
 
+const formatPublished=(value)=>{
+    if(value==null || value==='') return '';
+    const str=String(value);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(str)){
+        const date=new Date(`${str}T00:00:00`);
+        if(!Number.isNaN(date.getTime())){
+            return date.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+        }
+    }
+    return str;
+};
+
 const BookDetails=()=>{
     const {id}=useParams();
     const navigate=useNavigate();
@@ -139,7 +151,7 @@ const BookDetails=()=>{
                             <h2>Synopsis</h2>
                             <p>{book.synopsis||book.description}</p>
                             <p className="book-meta-line">
-                                Published {book.year} · {book.pages} pages · {book.language}
+                                Published {formatPublished(book.year)} · {book.pages} pages · {book.language}
                             </p>
                         </section>
 

@@ -247,6 +247,20 @@ const toCoord = (value) => {
   return Number.isFinite(num) ? num : null;
 };
 
+const toYear = (value) => {
+  if (value == null || value === '') return '';
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    const y = value.getFullYear();
+    const m = String(value.getMonth() + 1).padStart(2, '0');
+    const d = String(value.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  const str = String(value).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
+  if (/^\d{4}$/.test(str)) return str;
+  return str;
+};
+
 app.post('/books', async (req, res) => {
   try {
     const book = new Book({
@@ -261,6 +275,7 @@ app.post('/books', async (req, res) => {
       updatedAt: new Date().toISOString().slice(0, 10),
       ...req.body,
       synopsis: req.body.synopsis || req.body.description || '',
+      year: toYear(req.body.year),
       lat: toCoord(req.body.lat),
       lng: toCoord(req.body.lng),
     });
@@ -277,6 +292,7 @@ app.put('/books/:id', async (req, res) => {
       ...req.body,
       updatedAt: new Date().toISOString().slice(0, 10),
     };
+    if ('year' in req.body) patch.year = toYear(req.body.year);
     if ('lat' in req.body) patch.lat = toCoord(req.body.lat);
     if ('lng' in req.body) patch.lng = toCoord(req.body.lng);
     const book = await Book.findOneAndUpdate(
