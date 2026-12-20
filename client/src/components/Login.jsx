@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {Alert, Button, FormGroup, Input, Label, Spinner} from 'reactstrap';
+import {Alert, Button, FormGroup, Label, Spinner} from 'reactstrap';
 import {Formik,Form,Field,ErrorMessage} from 'formik';
 import {Link, useNavigate} from 'react-router-dom';
 import {useDispatch, useSelector} from 'react-redux';
@@ -77,11 +77,7 @@ const Login=()=>{
                         </div>
                         <ErrorMessage name="password" component="p" className="field-error"/>
                     </FormGroup>
-                    <div className="d-flex justify-content-between align-items-center mb-4">
-                        <FormGroup check className="mb-0">
-                            <Input type="checkbox" id="rememberme"/>
-                            <Label check for="rememberme">Remember me</Label>
-                        </FormGroup>
+                    <div className="d-flex justify-content-end align-items-center mb-4">
                         <Link to="/forgot-password" className="forgot-link">Forgot password?</Link>
                     </div>
                     <Button color="dark" type="submit" className="w-100 auth-btn" disabled={isLoading}>

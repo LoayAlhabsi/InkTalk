@@ -10,6 +10,7 @@ import Profile from './components/Profile';
 import AdminBooks from './components/AdminBooks';
 import AdminBookForm from './components/AdminBookForm';
 import AdminUsers from './components/AdminUsers';
+import About from './components/About';
 import { fetchUsers } from './features/UserSlice';
 import { fetchBooks } from './features/BooksSlice';
 import { fetchReviews } from './features/ReviewsSlice';
@@ -79,6 +80,14 @@ function App() {
           }
         />
         <Route
+          path="/about"
+          element={
+            <PrivateRoute>
+              <About />
+            </PrivateRoute>
+          }
+        />
+        <Route
           path="/admin/books"
           element={
             <AdminRoute>
@@ -107,6 +116,14 @@ function App() {
           element={
             <AdminRoute>
               <AdminUsers />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/about"
+          element={
+            <AdminRoute>
+              <About />
             </AdminRoute>
           }
         />

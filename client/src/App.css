@@ -2596,6 +2596,123 @@
   }
 }
 
+/* ========== About ========== */
+.about-page {
+  max-width: 980px;
+}
+
+.about-card {
+  background: #fff;
+  border: 1px solid #ebe6dc;
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+
+.about-hero-card {
+  background: linear-gradient(180deg, #fff 0%, #fffcf7 100%);
+}
+
+.about-kicker {
+  margin: 0 0 6px !important;
+  color: var(--ink-navy) !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-card h1,
+.about-card h2 {
+  margin: 0 0 12px;
+  color: var(--ink-navy);
+  font-size: 1.4rem;
+  font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+.about-card p {
+  margin: 0 0 10px;
+  color: #4b5563;
+  line-height: 1.65;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
+
+.about-dev-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.about-dev-card {
+  border: 1px solid #ebe6dc;
+  border-left: 4px solid var(--ink-navy);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #fffcf7;
+}
+
+.about-dev-card h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  color: var(--ink-navy);
+}
+
+.about-dev-id {
+  margin: 0 0 8px !important;
+  color: #6b7280 !important;
+  font-size: 0.9rem;
+}
+
+.about-dev-role {
+  margin: 0 0 10px !important;
+  color: var(--ink-navy) !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.about-note {
+  margin-bottom: 14px !important;
+}
+
+.about-note a {
+  color: var(--ink-navy);
+  font-weight: 600;
+}
+
+.about-table-wrap {
+  overflow-x: auto;
+}
+
+.about-modules-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.about-modules-table th,
+.about-modules-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #ebe6dc;
+  vertical-align: top;
+  color: #374151;
+  font-size: 0.94rem;
+}
+
+.about-modules-table th {
+  color: var(--ink-navy);
+  font-weight: 700;
+  background: #f4efe6;
+}
+
+@media (max-width: 720px) {
+  .about-dev-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .app-header {
     padding: 10px 14px;

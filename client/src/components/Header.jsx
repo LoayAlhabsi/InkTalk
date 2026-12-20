@@ -35,6 +35,7 @@ const Header = ({
             <>
               <NavLink to="/admin/books">Book management</NavLink>
               <NavLink to="/admin/users">Manage users</NavLink>
+              <NavLink to="/admin/about">About</NavLink>
             </>
           ) : (
             <>
@@ -51,6 +52,7 @@ const Header = ({
                 My shelf
               </NavLink>
               <NavLink to="/profile">My reviews</NavLink>
+              <NavLink to="/about">About</NavLink>
               {isAdmin && <NavLink to="/admin/books">Admin</NavLink>}
             </>
           )}
