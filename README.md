@@ -59,7 +59,7 @@ npm run test:run
 
 ## Demo accounts
 
-These accounts are created by the seed data when the database is empty:
+These demo accounts are already in the database:
 
 | Role | Email | Password |
 | --- | --- | --- |

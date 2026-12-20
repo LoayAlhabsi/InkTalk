@@ -1,7 +1,7 @@
 import {createSlice,createAsyncThunk} from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const API="http://localhost:3003";
+const API="https://inktalk-server.onrender.com";
 
 export const fetchUsers=createAsyncThunk("user/fetchUsers",async(_,{rejectWithValue})=>{
     try{

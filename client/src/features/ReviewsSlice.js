@@ -2,7 +2,7 @@ import {createSlice,createAsyncThunk} from '@reduxjs/toolkit';
 import axios from 'axios';
 import {updateProfile} from './UserSlice';
 
-const API="http://localhost:3003";
+const API="https://inktalk-server.onrender.com";
 
 export const fetchReviews=createAsyncThunk("reviews/fetchReviews",async(_,{rejectWithValue})=>{
     try{
