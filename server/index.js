@@ -5,7 +5,6 @@ import mongoose from 'mongoose';
 import User from './models/User.js';
 import Book from './models/Book.js';
 import Review from './models/Review.js';
-import { seedDatabase } from './seed.js';
 
 const app = express();
 
@@ -37,9 +36,8 @@ const cleanDoc = (doc) => {
 
 mongoose
   .connect(conStr)
-  .then(async () => {
+  .then(() => {
     console.log('Database connected..');
-    await seedDatabase();
   })
   .catch((err) => console.log(err));
 
