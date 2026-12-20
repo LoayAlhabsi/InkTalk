@@ -24,4 +24,9 @@ export const EditProfileValidation = yup.object().shape({
         .oneOf([yup.ref('password')], 'Passwords must match'),
     otherwise: (schema) => schema.notRequired(),
   }),
+  avatar: yup
+    .string()
+    .transform((v) => (v === '' ? undefined : v))
+    .url('Enter a valid image URL')
+    .notRequired(),
 });

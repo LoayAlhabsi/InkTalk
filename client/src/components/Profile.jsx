@@ -36,17 +36,11 @@ const Profile=()=>{
             username:values.username,
             email:values.email,
             bio:values.bio||'',
-            password:values.password||''
+            password:values.password||'',
+            avatar:(values.avatar||'').trim()
         }));
         setUpdated(true);
         setTimeout(()=>setUpdated(false),2000);
-    };
-
-    const handlePhotoChange=()=>{
-        const url=window.prompt('Paste a profile photo URL (demo):',user.avatar||'');
-        if(url!==null){
-            dispatch(updateProfile({avatar:url.trim()}));
-        }
     };
 
     const handleEditReview=(review,values)=>{
@@ -89,13 +83,6 @@ const Profile=()=>{
                                     <span>Saved books</span>
                                 </div>
                             </div>
-                            <button
-                                type="button"
-                                className="btn-secondary-ink w-100"
-                                onClick={handlePhotoChange}
-                            >
-                                Change profile photo
-                            </button>
                         </section>
 
                         <button
@@ -120,7 +107,8 @@ const Profile=()=>{
                                     email:user.email||'',
                                     bio:user.bio||'',
                                     password:'',
-                                    cpassword:''
+                                    cpassword:'',
+                                    avatar:user.avatar||''
                                 }}
                                 validationSchema={EditProfileValidation}
                                 onSubmit={handleUpdate}
@@ -190,6 +178,18 @@ const Profile=()=>{
                                         </FormGroup>
                                     </div>
                                     <p className="field-hint">Leave blank to keep your current password.</p>
+                                    <FormGroup>
+                                        <Label for="avatar">Profile photo URL</Label>
+                                        <Field
+                                            id="avatar"
+                                            name="avatar"
+                                            type="url"
+                                            className="form-control"
+                                            placeholder="https://..."
+                                        />
+                                        <p className="field-hint">Paste an image link to change your profile photo.</p>
+                                        <ErrorMessage name="avatar" component="p" className="field-error"/>
+                                    </FormGroup>
                                     <p className="field-hint mb-3">
                                         Your email is private. Your username appears on reviews.
                                     </p>
