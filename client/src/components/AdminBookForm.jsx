@@ -105,7 +105,7 @@ const AdminBookForm = ({ mode = 'add' }) => {
   const handleSubmit = (values) => {
     const payload = {
       ...values,
-      year: Number(values.year),
+      year: String(values.year),
       pages: Number(values.pages),
       cover: values.cover || '',
       isbn: values.isbn || '',
@@ -260,11 +260,11 @@ const AdminBookForm = ({ mode = 'add' }) => {
 
                     <div className="admin-field-grid three">
                       <div className="admin-field">
-                        <label htmlFor="year">Publication year</label>
+                        <label htmlFor="year">Publication Date</label>
                         <Field
                           id="year"
                           name="year"
-                          type="number"
+                          type="date"
                           className="form-control"
                         />
                         <ErrorMessage name="year" component="p" className="field-error" />

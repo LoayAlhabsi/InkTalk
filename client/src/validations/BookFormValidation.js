@@ -14,11 +14,8 @@ export const BookFormValidation = yup.object().shape({
     .required('Complete synopsis is required.')
     .min(20, 'Synopsis must be at least 20 characters'),
   year: yup
-    .number()
-    .typeError('Year must be a number')
-    .required('Year is required.')
-    .min(1000, 'Enter a valid year')
-    .max(2100, 'Enter a valid year'),
+    .date()
+    .required('Year is required.'),
   pages: yup
     .number()
     .typeError('Pages must be a number')
